@@ -35,6 +35,12 @@ function verifyGate(text: string): string[] {
   // Must actually be about an AI agent.
   if (!/ai agent/i.test(trimmed)) problems.push('output does not mention "AI agent"');
 
+  // A one-liner should read cleanly: no doubled spaces, no tab characters,
+  // and enough words to actually say something (a bare fragment is not a line).
+  if (/ {2,}|\t/.test(trimmed)) problems.push("output has doubled spaces or tabs");
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  if (words.length < 5) problems.push(`output has only ${words.length} words, expected at least 5`);
+
   return problems;
 }
 
